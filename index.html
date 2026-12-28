@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pierrot/Van Gogh — Edizione Digitale</title>
+  <style>
+    :root {
+      --bg: #0f1014;
+      --card: #181a21;
+      --border: #2a2d38;
+      --text: #f2f3f7;
+      --muted: #a0a6b8;
+      --accent: #d4a373;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      padding:
+        calc(1.5rem + env(safe-area-inset-top))
+        calc(1rem + env(safe-area-inset-right))
+        calc(3.5rem + env(safe-area-inset-bottom))
+        calc(1rem + env(safe-area-inset-left));
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container { max-width: 780px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.65rem, 5vw, 2.3rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .credits-main {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .credits-main strong { color: var(--text); font-weight: 600; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .card:hover, .card:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .cover {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      background: #101116;
+      margin-bottom: 1rem;
+    }
+
+    .num {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .card h2 {
+      margin: 0.25rem 0 0.35rem;
+      font-size: 1.4rem;
+      line-height: 1.2;
+    }
+
+    .cta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2.5rem;
+      padding: 0 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="tag">Edizione Digitale · 2026</div>
+      <h1>Pierrot/Van Gogh</h1>
+      <p class="credits-main">
+        Musica: <strong>Luca De Fazio</strong> &nbsp;·&nbsp; Testi: <strong>Cesare Medagliani</strong>
+      </p>
+    </header>
+
+    <main class="grid">
+      <a class="card" href="pierrot.html">
+        <img class="cover" src="pierrot_art.jpg" alt="Pierrot art">
+        <div class="num">Traccia 01</div>
+        <h2>Pierrot</h2>
+        <p class="cta">Ascolta con testo sincronizzato →</p>
+      </a>
+
+      <a class="card" href="vangogh.html">
+        <img class="cover" src="VanGogh.png" alt="VanGogh art">
+        <div class="num">Traccia 02</div>
+        <h2>Van Gogh</h2>
+        <p class="cta">Ascolta con testo sincronizzato →</p>
+      </a>
+    </main>
+
+    <footer>
+      © 2026 Luca De Fazio &amp; Cesare Medagliani — Versione demo privata
+    </footer>
+  </div>
+</body>
+</html>
