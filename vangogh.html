@@ -103,6 +103,7 @@
     }
 
     .cover-wrap {
+      position: relative;
       width: 100%;
       border-radius: 22px;
       overflow: hidden;
@@ -110,6 +111,19 @@
       box-shadow: 0 28px 65px rgba(0, 0, 0, 0.58);
       margin-bottom: 1.35rem;
       background: #101116;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cover-wrap:hover {
+      border-color: rgba(240, 194, 139, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .cover-wrap:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
     }
 
     .cover {
@@ -117,6 +131,38 @@
       aspect-ratio: 1 / 1;
       object-fit: cover;
       display: block;
+    }
+
+    .cover-badge {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(8,9,13,0.48) 0%, rgba(8,9,13,0.15) 70%);
+      opacity: 0.9;
+      transition: opacity 0.2s ease, background 0.2s ease;
+      pointer-events: none;
+    }
+
+    .cover-wrap.is-playing .cover-badge {
+      opacity: 0;
+      background: rgba(8,9,13,0.22);
+    }
+
+    .cover-wrap.is-playing:hover .cover-badge {
+      opacity: 1;
+    }
+
+    .cover-icon {
+      width: 66px;
+      height: 66px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      color: #0b0c10;
+      background: var(--accent);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
     .num {
@@ -233,8 +279,11 @@
 
     <main class="stage">
       <section class="left-col">
-        <div class="cover-wrap">
+        <div class="cover-wrap" id="coverBtn" role="button" tabindex="0" aria-label="Riproduci o metti in pausa Van Gogh">
           <img class="cover" src="VanGogh.png" alt="VanGogh art">
+          <span class="cover-badge" aria-hidden="true">
+            <span class="cover-icon" id="coverIcon">▶</span>
+          </span>
         </div>
         <div class="num">Traccia 02</div>
         <h1>Van Gogh</h1>
@@ -260,9 +309,37 @@
 
     const audio = document.getElementById('audio');
     const lyricsBox = document.getElementById('lyrics-box');
+    const coverBtn = document.getElementById('coverBtn');
+    const coverIcon = document.getElementById('coverIcon');
 
     let lines = [];
     let currentIndex = -1;
+
+    function togglePlayFromCover() {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    }
+
+    coverBtn.addEventListener('click', togglePlayFromCover);
+    coverBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        togglePlayFromCover();
+      }
+    });
+
+    function syncCoverState() {
+      const playing = !audio.paused && !audio.ended;
+      coverBtn.classList.toggle('is-playing', playing);
+      coverIcon.textContent = playing ? '❚❚' : '▶';
+    }
+
+    audio.addEventListener('play', syncCoverState);
+    audio.addEventListener('pause', syncCoverState);
+    audio.addEventListener('ended', syncCoverState);
 
     function parseLRC(text) {
       const out = [];
@@ -346,6 +423,7 @@
       }
     });
 
+    syncCoverState();
     loadLyrics();
   </script>
 </body>
