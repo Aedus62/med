@@ -34,7 +34,7 @@
 
     header {
       text-align: center;
-      margin-bottom: 2.25rem;
+      margin-bottom: 1.75rem;
       padding-bottom: 1.25rem;
       border-bottom: 1px solid var(--border);
     }
@@ -62,6 +62,27 @@
     }
 
     .credits-main strong { color: var(--text); font-weight: 600; }
+
+    .intro {
+      background: rgba(24, 26, 33, 0.72);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.05rem 1.25rem;
+      margin-bottom: 1.9rem;
+      color: #d6dae6;
+      font-size: 0.96rem;
+    }
+
+    .intro p {
+      margin: 0 0 0.65rem;
+    }
+
+    .intro p:last-child {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
 
     .grid {
       display: grid;
@@ -137,6 +158,15 @@
       </p>
     </header>
 
+    <section class="intro" aria-label="Metodo di produzione">
+      <p>
+        Questo progetto non nasce da un prompt: le melodie, le basi originarie, le voci guida e i testi sono frutto di scrittura e lavorazione autorale — in parte custoditi su vecchi nastri e provini — poi rilette in chiave di <strong>coverizzazione AI</strong> usando l'intelligenza artificiale come una band virtuale in studio.
+      </p>
+      <p>
+        L'obiettivo è sperimentare nuovi colori d'arrangiamento e produzione senza perdere il nucleo compositivo originale.
+      </p>
+    </section>
+
     <main class="grid">
       <a class="card" href="pierrot.html">
         <img class="cover" src="pierrot_art.jpg" alt="Pierrot art">
@@ -159,3 +189,6 @@
   </div>
 </body>
 </html>
+```[cite: 7]
+
+Se vuoi fare un passo in più sul piano della chiarezza autoriale, puoi anche aggiungere una riga sotto o dentro il riquadro che specifichi quali parti sono firmate da te e quali da Cesare Medagliani in ciascun brano (visto che in `vangogh.html` e `pierrot.html` i crediti appaiono entrambi)[cite: 4, 6, 7].
